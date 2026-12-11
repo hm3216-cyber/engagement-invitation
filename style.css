@@ -39,24 +39,11 @@ button {
 
 
 /* =========================
-   OPENING COVER & GATE
-========================= */
-.gate-monogram {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(85px, 20vw, 120px);
-    font-weight: 500;
-    color: #dfbd79;
-}
+   
+/* =========================================
+   ROYAL VINTAGE GATE - NEW DESIGN
+========================================= */
 
-.seal-initials {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500;
-}
-
-.cover-small {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
-}
 .cover-screen {
     position: fixed;
     inset: 0;
@@ -66,7 +53,7 @@ button {
     align-items: center;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at center, #8d3a50 0%, #421522 75%);
+        radial-gradient(ellipse at 50% 35%, #702139 0%, #421020 55%, #260711 100%);
     transition: opacity 1s ease, visibility 1s ease;
 }
 
@@ -76,9 +63,12 @@ button {
     pointer-events: none;
 }
 
+/* BACKGROUND */
+
 .gate-background {
     width: 100%;
-    min-height: 100%;
+    height: 100%;
+    min-height: 100vh;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -86,36 +76,46 @@ button {
     justify-content: center;
     padding: 25px 15px;
     overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, rgba(155,70,83,.16), transparent 65%);
 }
+
+/* OUTER FRAME */
 
 .gate-background::before {
     content: "";
     position: absolute;
-    inset: 15px;
-    border: 1px solid rgba(189, 154, 104, 0.45);
+    inset: 16px;
+    border: 1px solid #c9a45e;
+    box-shadow: inset 0 0 15px rgba(205,165,95,.08);
     pointer-events: none;
 }
 
 .gate-background::after {
     content: "✦";
     position: absolute;
-    top: 28px;
-    color: var(--gold);
-    font-size: 24px;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 27px;
+    color: #e3c17c;
+    text-shadow: 0 0 15px #d8a95d;
 }
+
+/* BACKGROUND LIGHT */
 
 .gate-light {
     position: absolute;
-    width: 65%;
-    height: 70%;
+    width: 80%;
+    height: 75%;
     top: 10%;
-    left: 17.5%;
+    left: 10%;
     background: radial-gradient(
         ellipse,
-        rgba(255, 221, 163, 0.22),
+        rgba(255,205,133,.22),
         transparent 70%
     );
-    filter: blur(20px);
+    filter: blur(30px);
     opacity: 0;
     transition: opacity 1.5s ease;
 }
@@ -124,31 +124,38 @@ button {
     opacity: 1;
 }
 
+/* OUTER GATE FRAME */
+
 .gate-arch {
     position: absolute;
-    width: min(90%, 520px);
-    height: min(75vh, 650px);
-    border: 2px solid var(--gold);
-    border-radius: 250px 250px 0 0;
-    box-shadow:
-        0 0 0 8px rgba(189, 154, 104, 0.08),
-        0 0 35px rgba(0, 0, 0, 0.25);
-    top: 50%;
+    width: min(91%, 480px);
+    height: min(66vh, 570px);
+    top: 46%;
     left: 50%;
-    transform: translate(-50%, -58%);
+    transform: translate(-50%, -55%);
+    border: 3px solid #c49a59;
+    border-radius: 18px 18px 4px 4px;
+    box-shadow:
+        0 0 0 5px rgba(203,164,96,.12),
+        0 0 25px rgba(0,0,0,.35),
+        inset 0 0 20px rgba(221,185,118,.08);
     pointer-events: none;
 }
 
+/* MAIN GATE */
+
 .gate {
-    width: min(88vw, 460px);
-    height: min(64vh, 570px);
-    min-height: 390px;
+    width: min(86vw, 430px);
+    height: min(57vh, 510px);
+    min-height: 350px;
     position: relative;
     display: flex;
     z-index: 2;
-    perspective: 1200px;
-    margin-top: -35px;
+    perspective: 1500px;
+    margin-top: -65px;
 }
+
+/* DOOR DESIGN */
 
 .gate-door {
     width: 50%;
@@ -159,120 +166,162 @@ button {
     flex-direction: column;
     justify-content: center;
     overflow: hidden;
+
     background:
-        linear-gradient(135deg, #8a3b50, #5a1b30 55%, #3d1422);
-    border: 3px solid var(--gold);
+        radial-gradient(ellipse at center, rgba(145,48,69,.35), transparent 75%),
+        linear-gradient(145deg, #76243b, #4a1024 65%, #320b19);
+
+    border: 2px solid #c69b5d;
+
     box-shadow:
-        inset 0 0 0 8px rgba(189, 154, 104, 0.13),
-        inset 0 0 35px rgba(0, 0, 0, 0.35),
-        0 12px 35px rgba(0, 0, 0, 0.3);
+        inset 0 0 0 5px rgba(215,178,111,.12),
+        inset 0 0 0 10px rgba(215,178,111,.05),
+        inset 0 0 35px rgba(0,0,0,.35),
+        0 10px 30px rgba(0,0,0,.3);
+
     transition: transform 2s cubic-bezier(.77, 0, .18, 1);
     backface-visibility: hidden;
 }
 
+/* LEFT DOOR */
+
 .gate-left {
     transform-origin: left center;
-    border-right: 1px solid var(--gold);
-    border-radius: 220px 0 0 0;
+    border-right: 1px solid #d7b16e;
+    border-radius: 14px 0 0 5px;
 }
+
+/* RIGHT DOOR */
 
 .gate-right {
     transform-origin: right center;
-    border-left: 1px solid var(--gold);
-    border-radius: 0 220px 0 0;
+    border-left: 1px solid #d7b16e;
+    border-radius: 0 14px 5px 0;
 }
+
+/* INNER DECORATIVE PANEL */
 
 .gate-door::before {
     content: "";
     position: absolute;
-    inset: 15px;
-    border: 1px solid rgba(189, 154, 104, 0.75);
-    border-radius: 190px 0 0 0;
+    inset: 15px 11px;
+    border: 1px solid rgba(222,184,113,.8);
+    border-radius: 9px 9px 2px 2px;
+    box-shadow:
+        inset 0 0 15px rgba(216,176,106,.06);
     pointer-events: none;
 }
 
-.gate-right::before {
-    border-radius: 0 190px 0 0;
-}
+/* SECOND INNER FRAME */
 
 .gate-door::after {
-    content: "";
+    content: "✧";
     position: absolute;
-    inset: 30px 22px;
-    border: 1px solid rgba(189, 154, 104, 0.25);
+    inset: 28px 20px;
+    border: 1px solid rgba(222,184,113,.28);
+    color: #d5ae70;
+    font-size: 19px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
     pointer-events: none;
 }
 
+/* INITIAL LETTERS */
+
 .gate-monogram {
-    font-family: "Bodoni Moda", serif;
-    color: var(--gold);
-    font-size: clamp(85px, 17vw, 130px);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(90px, 19vw, 125px);
     font-weight: 400;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     line-height: 1;
+    color: #e6c17e;
+    text-shadow:
+        0 2px 3px rgba(0,0,0,.4),
+        0 0 15px rgba(224,180,103,.18);
     z-index: 1;
+    margin-top: -10px;
 }
+
+/* TOP STARS */
 
 .gate-decoration {
-    color: var(--gold);
-    font-size: 28px;
     position: absolute;
-    top: 45px;
+    top: 35px;
+    color: #e2bd79;
+    font-size: 27px;
+    text-shadow: 0 0 12px rgba(231,190,116,.35);
 }
 
+/* DECORATIVE HORIZONTAL LINE */
+
 .gate-line {
-    width: 45%;
+    width: 55%;
     height: 1px;
-    background: var(--gold);
-    opacity: 0.65;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d8b36d,
+        transparent
+    );
     margin-top: 22px;
 }
 
+/* ORNAMENTS */
+
 .gate-ornament {
-    color: var(--gold);
+    color: #d9b477;
     font-family: serif;
-    font-size: 60px;
-    margin-top: 20px;
-    opacity: 0.8;
+    font-size: 46px;
+    margin-top: 22px;
+    opacity: .9;
+    text-shadow: 0 2px 8px rgba(0,0,0,.3);
 }
 
 .gate-ornament.mirror {
     transform: scaleX(-1);
 }
 
+/* BOTTOM DECORATION */
+
 .gate-bottom {
     position: absolute;
-    bottom: 30px;
-    color: var(--gold);
-    font-size: 22px;
+    bottom: 28px;
+    color: #e2bd79;
+    font-size: 23px;
 }
-
 
 /* WAX SEAL */
 
 .wax-seal-button {
     position: absolute;
-    width: 100px;
-    height: 100px;
+    width: 112px;
+    height: 112px;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 10;
-    border: 2px solid #d5a56e;
-    border-radius: 47% 53% 48% 52% / 51% 46% 54% 49%;
+
+    border: 4px double #e0b66d;
+    border-radius: 50%;
+
     background:
-        radial-gradient(circle at 35% 28%, #a94b62, #7d263e 50%, #4c1427 100%);
+        radial-gradient(circle at 35% 25%, #a94360, #79152f 60%, #4c0d22);
+
     box-shadow:
-        0 0 0 5px rgba(189, 154, 104, 0.25),
-        0 8px 22px rgba(0, 0, 0, 0.5),
-        inset 0 3px 8px rgba(255, 255, 255, 0.16),
-        inset 0 -5px 10px rgba(0, 0, 0, 0.3);
-    color: #f0d2a2;
+        0 0 0 5px rgba(212,172,103,.22),
+        0 8px 25px rgba(0,0,0,.5),
+        inset 0 3px 10px rgba(255,255,255,.15),
+        inset 0 -8px 15px rgba(0,0,0,.25);
+
+    color: #f4d49c;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s ease, opacity 0.4s ease;
+
+    transition: transform .4s ease, opacity .5s ease;
     animation: sealPulse 2.5s infinite;
 }
 
@@ -281,36 +330,40 @@ button {
 }
 
 .seal-initials {
-    font-family: "Bodoni Moda", serif;
-    font-size: 24px;
-    letter-spacing: 1px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #f4d49c;
 }
 
 .seal-initials small {
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .seal-flower {
-    font-size: 12px;
+    color: #f0ca83;
+    font-size: 17px;
     margin-top: 2px;
 }
+
+/* SEAL ANIMATION */
 
 @keyframes sealPulse {
     0%, 100% {
         box-shadow:
-            0 0 0 5px rgba(189, 154, 104, 0.25),
-            0 8px 22px rgba(0, 0, 0, 0.5);
+            0 0 0 5px rgba(212,172,103,.22),
+            0 8px 25px rgba(0,0,0,.5);
     }
 
     50% {
         box-shadow:
-            0 0 0 9px rgba(189, 154, 104, 0.12),
-            0 8px 28px rgba(0, 0, 0, 0.55);
+            0 0 0 10px rgba(212,172,103,.09),
+            0 8px 30px rgba(0,0,0,.55);
     }
 }
 
-
-/* GATE OPEN ANIMATION */
+/* OPENING ANIMATION */
 
 .cover-screen.opened .gate-left {
     transform: rotateY(-110deg);
@@ -326,48 +379,141 @@ button {
     pointer-events: none;
 }
 
+/* BOTTOM TEXT */
+
 .cover-caption {
     position: absolute;
-    bottom: 7%;
+    bottom: 6%;
     text-align: center;
     width: 100%;
     color: var(--cream);
     z-index: 3;
-    transition: opacity 0.5s ease;
+    transition: opacity .5s ease;
 }
 
 .cover-small {
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    font-weight: 500;
+    letter-spacing: 8px;
+    color: #e5c17d;
+    margin-bottom: 8px;
+}
+
+.cover-small span {
+    font-size: 23px;
+    letter-spacing: 2px;
 }
 
 .cover-caption h1 {
-    font-family: "Bodoni Moda", serif;
-    font-size: clamp(29px, 7vw, 43px);
-    font-weight: 400;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 7vw, 45px);
+    font-weight: 500;
+    color: #f5e5ce;
     margin: 8px 0 15px;
 }
 
 .cover-caption h1 span {
-    color: var(--gold);
+    color: #d9b16c;
 }
 
 .cover-instruction {
     font-size: 10px;
-    letter-spacing: 3px;
-    color: #ead9c1;
+    letter-spacing: 4px;
+    color: #ead4ae;
 }
 
 .instruction-line {
-    width: 40px;
+    width: 65px;
     height: 1px;
-    background: var(--gold);
-    margin: 12px auto 0;
+    background: #d9b16c;
+    margin: 15px auto 0;
 }
 
 .cover-screen.opened .cover-caption {
     opacity: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .gate {
+        width: 87vw;
+        height: min(55vh, 470px);
+        min-height: 340px;
+        margin-top: -60px;
+    }
+
+    .gate-arch {
+        width: 91%;
+        height: 62vh;
+    }
+
+    .wax-seal-button {
+        width: 92px;
+        height: 92px;
+    }
+
+    .seal-initials {
+        font-size: 25px;
+    }
+
+    .gate-decoration {
+        top: 30px;
+        font-size: 24px;
+    }
+
+    .gate-ornament {
+        font-size: 38px;
+    }
+
+    .gate-bottom {
+        bottom: 22px;
+    }
+
+    .gate-monogram {
+        font-size: clamp(78px, 19vw, 105px);
+    }
+
+    .cover-caption {
+        bottom: 7%;
+    }
+
+    .cover-small {
+        font-size: 27px;
+        letter-spacing: 7px;
+    }
+
+    .cover-caption h1 {
+        font-size: clamp(29px, 7vw, 39px);
+    }
+
+    .cover-instruction {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .gate {
+        width: 89vw;
+        min-height: 320px;
+    }
+
+    .wax-seal-button {
+        width: 82px;
+        height: 82px;
+    }
+
+    .gate-monogram {
+        font-size: 78px;
+    }
+
+    .cover-small {
+        font-size: 24px;
+    }
 }
 
 
