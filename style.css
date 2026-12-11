@@ -41,7 +41,22 @@ button {
 /* =========================
    OPENING COVER & GATE
 ========================= */
+.gate-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(85px, 20vw, 120px);
+    font-weight: 500;
+    color: #dfbd79;
+}
 
+.seal-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+.cover-small {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
 .cover-screen {
     position: fixed;
     inset: 0;
